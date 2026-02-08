@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burnout Navigator - Your Complete Recovery System</title>
+    <style>
+        :root {
+            --color-bg-primary: #fcfcf9;
+            --color-bg-secondary: #ffffff;
+            --color-bg-surface: #f5f5f5;
+            --color-text-primary: #13343b;
+            --color-text-secondary: #626c7c;
+            --color-text-muted: #94a3b8;
+            --color-primary: #21808d;
+            --color-primary-hover: #1d7480;
+            --color-primary-light: rgba(33, 128, 141, 0.1);
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --color-border: rgba(94, 82, 64, 0.2);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-bg-primary: #1f2121;
+                --color-bg-secondary: #262828;
+                --color-bg-surface: #334155;
+                --color-text-primary: #f5f5f5;
+                --color-text-secondary: #cbd5e1;
+                --color-text-muted: #94a3b8;
+                --color-primary: #32b8c6;
+                --color-primary-hover: #2da5b2;
+                --color-primary-light: rgba(50, 184, 198, 0.15);
+                --color-border: rgba(119, 124, 124, 0.3);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--color-bg-secondary);
+            padding: 24px 0;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--color-primary);
+        }
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            font-size: 16px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            background: var(--color-bg-secondary);
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--color-bg-secondary);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--color-border);
+        }
+
+        .card h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--color-primary);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .card p {
+            margin-bottom: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .assessment-section {
+            margin-bottom: 32px;
+        }
+
+        .question-group {
+            background: var(--color-bg-surface);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .question-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn:hover {
+            background: var(--color-primary-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-surface);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-primary-light);
+            border-color: var(--color-primary);
+        }
+
+        .result-box {
+            padding: 24px;
+            border-radius: 12px;
+            margin-top: 24px;
+            border-left: 4px solid;
+        }
+
+        .result-box.low {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--color-success);
+        }
+
+        .result-box.moderate {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: var(--color-warning);
+        }
+
+        .result-box.high {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--color-danger);
+        }
+
+        .result-box h3 {
+            margin-top: 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--color-bg-surface);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .strategy-card {
+            background: var(--color-bg-surface);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .strategy-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .strategy-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .strategy-card p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: var(--color-bg-surface);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .checklist li:hover {
+            background: var(--color-primary-light);
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checklist label {
+            flex: 1;
+            cursor: pointer;
+            color: var(--color-text-primary);
+        }
+
+        .checklist li.completed {
+            opacity: 0.6;
+        }
+
+        .checklist li.completed label {
+            text-decoration: line-through;
+        }
+
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .tracker-card {
+            background: var(--color-bg-surface);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .tracker-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--color-text-primary);
+        }
+
+        .tracker-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            font-size: 16px;
+            background: var(--color-bg-secondary);
+            color: var(--color-text-primary);
+            margin-bottom: 12px;
+        }
+
+        .tracker-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 12px 0;
+        }
+
+        .resource-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .resource-list li {
+            padding: 16px;
+            margin-bottom: 12px;
+            background: var(--color-bg-surface);
+            border-radius: 8px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .resource-list strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--color-primary);
+            font-size: 16px;
+        }
+
+        .accordion {
+            margin-bottom: 12px;
+        }
+
+        .accordion-header {
+            background: var(--color-bg-surface);
+            padding: 16px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: var(--color-primary-light);
+        }
+
+        .accordion-header.active {
+            background: var(--color-primary);
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 20px;
+            background: var(--color-bg-surface);
+            border-radius: 0 0 8px 8px;
+            margin-top: -4px;
+        }
+
+        .accordion-content.active {
+            display: block;
+        }
+
+        .accordion-arrow {
+            transition: transform 0.2s;
+        }
+
+        .accordion-header.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .emergency-banner {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--color-danger);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .emergency-banner h3 {
+            color: var(--color-danger);
+            margin-bottom: 12px;
+        }
+
+        .mood-tracker {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .mood-btn {
+            padding: 12px 20px;
+            border: 2px solid var(--color-border);
+            background: var(--color-bg-secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 24px;
+        }
+
+        .mood-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .mood-btn.selected {
+            border-color: var(--color-primary);
+            background: var(--color-primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--color-primary-light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-top: 8px;
+        }
+
+        .tip-box {
+            background: var(--color-primary-light);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .tip-box strong {
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .nav-tabs {
+                overflow-x: auto;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🔥 Burnout Navigator</h1>
+            <p class="subtitle">Your comprehensive system to assess, prevent, and recover from burnout</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="emergency-banner">
+            <h3>⚠️ Crisis Support</h3>
+            <p><strong>If you're in crisis:</strong> National Suicide Prevention Lifeline: 988 | Crisis Text Line: Text HOME to 741741</p>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('assessment')">🎯 Burnout Assessment</button>
+            <button class="tab-btn" onclick="switchTab('recovery')">💊 Recovery Strategies</button>
+            <button class="tab-btn" onclick="switchTab('prevention')">🛡️ Prevention Tools</button>
+            <button class="tab-btn" onclick="switchTab('tracker')">📊 Daily Tracker</button>
+            <button class="tab-btn" onclick="switchTab('resources')">📚 Resources</button>
+            <button class="tab-btn" onclick="switchTab('plan')">✅ Action Plan</button>
+        </nav>
+
+        <!-- Assessment Tab -->
+        <div id="assessment" class="tab-content active">
+            <div class="card">
+                <h2>Burnout Level Assessment</h2>
+                <p>Answer these questions honestly to understand your current burnout level. This assessment is based on the Maslach Burnout Inventory framework.</p>
+
+                <div class="assessment-section">
+                    <div class="question-group">
+                        <label>1. How often do you feel emotionally drained from your work?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q1" value="1" id="q1-1">
+                                <label for="q1-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q1" value="2" id="q1-2">
+                                <label for="q1-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q1" value="3" id="q1-3">
+                                <label for="q1-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q1" value="4" id="q1-4">
+                                <label for="q1-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q1" value="5" id="q1-5">
+                                <label for="q1-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label>2. Do you feel cynical or negative about your work?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q2" value="1" id="q2-1">
+                                <label for="q2-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q2" value="2" id="q2-2">
+                                <label for="q2-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q2" value="3" id="q2-3">
+                                <label for="q2-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q2" value="4" id="q2-4">
+                                <label for="q2-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q2" value="5" id="q2-5">
+                                <label for="q2-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label>3. How often do you have trouble sleeping due to work stress?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q3" value="1" id="q3-1">
+                                <label for="q3-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q3" value="2" id="q3-2">
+                                <label for="q3-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q3" value="3" id="q3-3">
+                                <label for="q3-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q3" value="4" id="q3-4">
+                                <label for="q3-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q3" value="5" id="q3-5">
+                                <label for="q3-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label>4. Do you feel your work lacks meaning or purpose?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q4" value="1" id="q4-1">
+                                <label for="q4-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q4" value="2" id="q4-2">
+                                <label for="q4-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q4" value="3" id="q4-3">
+                                <label for="q4-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q4" value="4" id="q4-4">
+                                <label for="q4-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q4" value="5" id="q4-5">
+                                <label for="q4-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label>5. How often do you feel physically exhausted?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q5" value="1" id="q5-1">
+                                <label for="q5-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q5" value="2" id="q5-2">
+                                <label for="q5-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q5" value="3" id="q5-3">
+                                <label for="q5-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q5" value="4" id="q5-4">
+                                <label for="q5-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q5" value="5" id="q5-5">
+                                <label for="q5-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label>6. Do you struggle to concentrate or make decisions?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q6" value="1" id="q6-1">
+                                <label for="q6-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q6" value="2" id="q6-2">
+                                <label for="q6-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q6" value="3" id="q6-3">
+                                <label for="q6-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q6" value="4" id="q6-4">
+                                <label for="q6-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q6" value="5" id="q6-5">
+                                <label for="q6-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label>7. How often do you feel disconnected from colleagues or loved ones?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q7" value="1" id="q7-1">
+                                <label for="q7-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q7" value="2" id="q7-2">
+                                <label for="q7-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q7" value="3" id="q7-3">
+                                <label for="q7-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q7" value="4" id="q7-4">
+                                <label for="q7-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q7" value="5" id="q7-5">
+                                <label for="q7-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-group">
+                        <label>8. Do you feel unable to set boundaries between work and personal life?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="q8" value="1" id="q8-1">
+                                <label for="q8-1">Never</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q8" value="2" id="q8-2">
+                                <label for="q8-2">Rarely</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q8" value="3" id="q8-3">
+                                <label for="q8-3">Sometimes</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q8" value="4" id="q8-4">
+                                <label for="q8-4">Often</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="q8" value="5" id="q8-5">
+                                <label for="q8-5">Always</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="calculateBurnout()">Calculate My Burnout Level</button>
+
+                <div id="assessment-result"></div>
+            </div>
+        </div>
+
+        <!-- Recovery Tab -->
+        <div id="recovery" class="tab-content">
+            <div class="card">
+                <h2>Evidence-Based Recovery Strategies</h2>
+                <p>Select strategies that resonate with you and track your progress.</p>
+
+                <div class="strategy-grid">
+                    <div class="strategy-card" onclick="expandStrategy('rest')">
+                        <h4>🛌 Prioritize Rest &amp; Sleep</h4>
+                        <p>Aim for 7-9 hours of quality sleep. Rest is the foundation of recovery.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('boundaries')">
+                        <h4>🚧 Set Clear Boundaries</h4>
+                        <p>Create separation between work and personal life. Learn to say no.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('support')">
+                        <h4>🤝 Build Social Support</h4>
+                        <p>Connect with friends, family, or support groups. You don't have to do this alone.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('movement')">
+                        <h4>🏃 Physical Activity</h4>
+                        <p>Even 20 minutes of walking can reduce stress hormones and improve mood.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('mindfulness')">
+                        <h4>🧘 Mindfulness &amp; Meditation</h4>
+                        <p>Practice being present. Meditation reduces anxiety and emotional exhaustion.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('therapy')">
+                        <h4>💬 Professional Support</h4>
+                        <p>CBT and other therapies are highly effective for burnout recovery.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('values')">
+                        <h4>🎯 Reassess Values</h4>
+                        <p>Align your work with what truly matters to you. Find meaning again.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('digital')">
+                        <h4>📱 Digital Detox</h4>
+                        <p>Reduce screen time and disconnect from work communications after hours.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('nutrition')">
+                        <h4>🥗 Nourish Your Body</h4>
+                        <p>Eat balanced meals. Nutrition directly impacts energy and mood.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('hobbies')">
+                        <h4>🎨 Engage in Hobbies</h4>
+                        <p>Reconnect with activities you enjoy. Creativity heals.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('vacation')">
+                        <h4>✈️ Take Real Time Off</h4>
+                        <p>Use vacation days fully. Complete disconnection is essential.</p>
+                    </div>
+
+                    <div class="strategy-card" onclick="expandStrategy('micro')">
+                        <h4>⏸️ Micro-Breaks</h4>
+                        <p>Take 5-minute breaks every hour to reset and recharge.</p>
+                    </div>
+                </div>
+
+                <div id="strategy-details" style="margin-top: 32px;"></div>
+            </div>
+        </div>
+
+        <!-- Prevention Tab -->
+        <div id="prevention" class="tab-content">
+            <div class="card">
+                <h2>Burnout Prevention System</h2>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>⏰ Time Management Techniques</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h3>The Pomodoro Technique</h3>
+                        <p>Work in 25-minute focused intervals, followed by 5-minute breaks. After 4 cycles, take a longer 15-30 minute break.</p>
+
+                        <h3>Time Blocking</h3>
+                        <p>Schedule specific blocks of time for different tasks. Include buffer time between blocks and protect personal time.</p>
+
+                        <h3>The 2-Minute Rule</h3>
+                        <p>If a task takes less than 2 minutes, do it immediately. This prevents small tasks from accumulating.</p>
+
+                        <h3>Eisenhower Matrix</h3>
+                        <p>Categorize tasks by urgency and importance. Focus on important-not-urgent tasks to prevent crisis mode.</p>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🚪 Boundary Setting Framework</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h3>Work Hour Boundaries</h3>
+                        <p>Define clear start and end times. Communicate these to colleagues. Turn off notifications outside work hours.</p>
+
+                        <h3>Communication Boundaries</h3>
+                        <p>Set expectations: "I respond to emails within 24 hours during business hours." Don't apologize for delayed responses outside work time.</p>
+
+                        <h3>Task Boundaries</h3>
+                        <p>Learn to say: "I'd love to help, but I don't have capacity right now." Offer alternatives when possible.</p>
+
+                        <h3>Energy Boundaries</h3>
+                        <p>Protect your peak energy hours for important work. Schedule meetings and low-priority tasks during lower-energy periods.</p>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>💪 Building Resilience</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h3>Develop a Growth Mindset</h3>
+                        <p>View challenges as opportunities to learn. Reframe setbacks as temporary and specific, not permanent and pervasive.</p>
+
+                        <h3>Practice Self-Compassion</h3>
+                        <p>Treat yourself with the same kindness you'd offer a friend. Acknowledge that struggle is part of being human.</p>
+
+                        <h3>Build Social Connections</h3>
+                        <p>Strong relationships are the #1 predictor of resilience. Invest time in meaningful connections.</p>
+
+                        <h3>Find Purpose and Meaning</h3>
+                        <p>Connect your daily tasks to larger goals. Ask: "How does this serve my values or help others?"</p>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🏢 Workplace Strategies</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <h3>Advocate for Yourself</h3>
+                        <p>Schedule regular check-ins with your manager. Discuss workload, resources needed, and career development.</p>
+
+                        <h3>Clarify Role Expectations</h3>
+                        <p>Ensure you understand your responsibilities. Address conflicting demands or unclear priorities early.</p>
+
+                        <h3>Seek Autonomy</h3>
+                        <p>Request flexibility in how and when you complete tasks. Autonomy is strongly linked to lower burnout.</p>
+
+                        <h3>Recognize Achievements</h3>
+                        <p>Keep a "wins" journal. Document your accomplishments to counter feelings of inefficacy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracker Tab -->
+        <div id="tracker" class="tab-content">
+            <div class="card">
+                <h2>Daily Wellness Tracker</h2>
+                <p>Track your daily habits to identify patterns and monitor recovery progress.</p>
+
+                <div class="tracker-grid">
+                    <div class="tracker-card">
+                        <h4>Sleep Hours</h4>
+                        <input type="number" class="tracker-input" id="sleep-input" min="0" max="24" step="0.5" placeholder="Hours">
+                        <button class="btn" onclick="logTracker('sleep')">Log Sleep</button>
+                        <div class="tracker-value" id="sleep-avg">-</div>
+                        <p style="font-size: 12px; color: var(--color-text-muted);">7-Day Average</p>
+                    </div>
+
+                    <div class="tracker-card">
+                        <h4>Exercise Minutes</h4>
+                        <input type="number" class="tracker-input" id="exercise-input" min="0" max="1440" placeholder="Minutes">
+                        <button class="btn" onclick="logTracker('exercise')">Log Exercise</button>
+                        <div class="tracker-value" id="exercise-avg">-</div>
+                        <p style="font-size: 12px; color: var(--color-text-muted);">7-Day Average</p>
+                    </div>
+
+                    <div class="tracker-card">
+                        <h4>Water Intake</h4>
+                        <input type="number" class="tracker-input" id="water-input" min="0" max="20" step="0.5" placeholder="Glasses">
+                        <button class="btn" onclick="logTracker('water')">Log Water</button>
+                        <div class="tracker-value" id="water-avg">-</div>
+                        <p style="font-size: 12px; color: var(--color-text-muted);">7-Day Average</p>
+                    </div>
+
+                    <div class="tracker-card">
+                        <h4>Stress Level (1-10)</h4>
+                        <input type="number" class="tracker-input" id="stress-input" min="1" max="10" placeholder="1-10">
+                        <button class="btn" onclick="logTracker('stress')">Log Stress</button>
+                        <div class="tracker-value" id="stress-avg">-</div>
+                        <p style="font-size: 12px; color: var(--color-text-muted);">7-Day Average</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px;">
+                    <h3>How are you feeling today?</h3>
+                    <div class="mood-tracker">
+                        <button class="mood-btn" onclick="selectMood('😊')" title="Great">😊</button>
+                        <button class="mood-btn" onclick="selectMood('🙂')" title="Good">🙂</button>
+                        <button class="mood-btn" onclick="selectMood('😐')" title="Okay">😐</button>
+                        <button class="mood-btn" onclick="selectMood('😔')" title="Not Good">😔</button>
+                        <button class="mood-btn" onclick="selectMood('😞')" title="Bad">😞</button>
+                    </div>
+                    <div id="mood-feedback" style="margin-top: 16px;"></div>
+                </div>
+
+                <div class="stats-display">
+                    <div class="stat-card">
+                        <div class="stat-value" id="days-tracking">0</div>
+                        <div class="stat-label">Days Tracking</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="current-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resources Tab -->
+        <div id="resources" class="tab-content">
+            <div class="card">
+                <h2>Professional Resources</h2>
+
+                <h3>Crisis Support</h3>
+                <ul class="resource-list">
+                    <li>
+                        <strong>988 Suicide &amp; Crisis Lifeline</strong>
+                        Call or text 988 for 24/7 support. Free and confidential.
+                    </li>
+                    <li>
+                        <strong>Crisis Text Line</strong>
+                        Text HOME to 741741. Connect with a crisis counselor anytime.
+                    </li>
+                    <li>
+                        <strong>SAMHSA National Helpline</strong>
+                        1-800-662-4357. Treatment referral and information service.
+                    </li>
+                </ul>
+
+                <h3>Find a Therapist</h3>
+                <ul class="resource-list">
+                    <li>
+                        <strong>Psychology Today</strong>
+                        Search therapists by location, insurance, and specialty. psychologytoday.com/us/therapists
+                    </li>
+                    <li>
+                        <strong>BetterHelp</strong>
+                        Online therapy platform with licensed therapists. betterhelp.com
+                    </li>
+                    <li>
+                        <strong>EMDR International Association</strong>
+                        Find EMDR-trained therapists for trauma-related burnout. emdria.org
+                    </li>
+                    <li>
+                        <strong>Open Path Collective</strong>
+                        Affordable therapy ($30-$80 per session). openpathcollective.org
+                    </li>
+                </ul>
+
+                <h3>Evidence-Based Apps</h3>
+                <ul class="resource-list">
+                    <li>
+                        <strong>Headspace</strong>
+                        Meditation and mindfulness exercises. Research-backed stress reduction.
+                    </li>
+                    <li>
+                        <strong>Calm</strong>
+                        Sleep stories, meditation, breathing exercises.
+                    </li>
+                    <li>
+                        <strong>Insight Timer</strong>
+                        Free meditation library with 100,000+ guided meditations.
+                    </li>
+                    <li>
+                        <strong>Daylio</strong>
+                        Mood and habit tracker without journaling pressure.
+                    </li>
+                </ul>
+
+                <h3>Books on Burnout Recovery</h3>
+                <ul class="resource-list">
+                    <li>
+                        <strong>"Burnout: The Secret to Unlocking the Stress Cycle"</strong>
+                        by Emily Nagoski &amp; Amelia Nagoski. Evidence-based strategies for managing stress.
+                    </li>
+                    <li>
+                        <strong>"The Joy of Missing Out"</strong>
+                        by Christina Crook. Finding balance in a hyper-connected world.
+                    </li>
+                    <li>
+                        <strong>"When the Body Says No"</strong>
+                        by Gabor Maté. Understanding the mind-body connection in stress.
+                    </li>
+                </ul>
+
+                <div class="tip-box">
+                    <strong>💡 Insurance Tip</strong>
+                    <p>Most insurance plans cover mental health services. Check with your provider or call the number on your insurance card to find in-network therapists.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Plan Tab -->
+        <div id="plan" class="tab-content">
+            <div class="card">
+                <h2>Your Personalized Action Plan</h2>
+                <p>Create your recovery plan by checking off actions you commit to taking. Start small and build momentum.</p>
+
+                <h3>🔴 Immediate Actions (This Week)</h3>
+                <ul class="checklist" id="immediate-checklist">
+                    <li>
+                        <input type="checkbox" id="immediate-1">
+                        <label for="immediate-1">Schedule 7-9 hours of sleep tonight</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="immediate-2">
+                        <label for="immediate-2">Take three 5-minute breaks during work today</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="immediate-3">
+                        <label for="immediate-3">Reach out to one friend or family member</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="immediate-4">
+                        <label for="immediate-4">Set one clear boundary (e.g., no emails after 7pm)</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="immediate-5">
+                        <label for="immediate-5">Go for a 15-minute walk outside</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="immediate-6">
+                        <label for="immediate-6">Practice 5 minutes of deep breathing or meditation</label>
+                    </li>
+                </ul>
+
+                <h3>🟡 Short-Term Actions (This Month)</h3>
+                <ul class="checklist" id="short-term-checklist">
+                    <li>
+                        <input type="checkbox" id="short-1">
+                        <label for="short-1">Schedule a complete day off with no work</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="short-2">
+                        <label for="short-2">Research and contact 3 therapists</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="short-3">
+                        <label for="short-3">Have a conversation with my manager about workload</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="short-4">
+                        <label for="short-4">Establish a consistent sleep schedule</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="short-5">
+                        <label for="short-5">Schedule regular exercise 3x per week</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="short-6">
+                        <label for="short-6">Start a hobby or creative activity</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="short-7">
+                        <label for="short-7">Implement the Pomodoro Technique at work</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="short-8">
+                        <label for="short-8">Delete work email from phone or disable notifications</label>
+                    </li>
+                </ul>
+
+                <h3>🟢 Long-Term Actions (Next 3-6 Months)</h3>
+                <ul class="checklist" id="long-term-checklist">
+                    <li>
+                        <input type="checkbox" id="long-1">
+                        <label for="long-1">Complete 12+ therapy sessions</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="long-2">
+                        <label for="long-2">Take a full week vacation with complete disconnection</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="long-3">
+                        <label for="long-3">Reassess career alignment with personal values</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="long-4">
+                        <label for="long-4">Build a consistent mindfulness or meditation practice</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="long-5">
+                        <label for="long-5">Develop a supportive social network or join a support group</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="long-6">
+                        <label for="long-6">Negotiate workload reduction or role changes if needed</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="long-7">
+                        <label for="long-7">Maintain healthy habits: sleep, exercise, nutrition</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="long-8">
+                        <label for="long-8">Consider career change if current work is fundamentally misaligned</label>
+                    </li>
+                </ul>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="plan-progress" style="width: 0%"></div>
+                </div>
+                <p style="text-align: center; margin-top: 8px; color: var(--color-text-secondary);">
+                    <span id="completed-count">0</span> of <span id="total-count">22</span> actions completed
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const trackerData = {
+            sleep: [],
+            exercise: [],
+            water: [],
+            stress: [],
+            moods: [],
+            lastTracked: null
+        };
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function calculateBurnout() {
+            const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'];
+            let total = 0;
+            let answered = 0;
+
+            questions.forEach(q => {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected) {
+                    total += parseInt(selected.value);
+                    answered++;
+                }
+            });
+
+            if (answered < questions.length) {
+                alert('Please answer all questions to get an accurate assessment.');
+                return;
+            }
+
+            const percentage = (total / 40) * 100;
+            const resultDiv = document.getElementById('assessment-result');
+            
+            let level, className, message, recommendations;
+            
+            if (percentage <= 35) {
+                level = 'Low Burnout Risk';
+                className = 'low';
+                message = 'You\'re showing minimal signs of burnout. Keep maintaining your healthy habits!';
+                recommendations = `
+                    <h4>Keep Doing:</h4>
+                    <ul>
+                        <li>Continue your current self-care practices</li>
+                        <li>Stay vigilant about early warning signs</li>
+                        <li>Maintain work-life boundaries</li>
+                        <li>Keep your support network strong</li>
+                    </ul>
+                `;
+            } else if (percentage <= 65) {
+                level = 'Moderate Burnout';
+                className = 'moderate';
+                message = 'You\'re experiencing moderate burnout symptoms. It\'s time to take action before it worsens.';
+                recommendations = `
+                    <h4>Priority Actions:</h4>
+                    <ul>
+                        <li><strong>Take immediate breaks</strong> - Schedule rest into your calendar</li>
+                        <li><strong>Set boundaries</strong> - Start saying no to non-essential commitments</li>
+                        <li><strong>Seek support</strong> - Talk to friends, family, or a therapist</li>
+                        <li><strong>Evaluate workload</strong> - Have a conversation with your manager</li>
+                        <li><strong>Prioritize sleep</strong> - Aim for 7-9 hours consistently</li>
+                    </ul>
+                `;
+            } else {
+                level = 'High Burnout Risk';
+                className = 'high';
+                message = 'You\'re showing significant burnout symptoms. Professional help is strongly recommended.';
+                recommendations = `
+                    <h4>Urgent Actions Required:</h4>
+                    <ul>
+                        <li><strong>Contact a therapist immediately</strong> - Use the Resources tab to find support</li>
+                        <li><strong>Take time off</strong> - Request leave if possible, even a long weekend helps</li>
+                        <li><strong>Talk to your doctor</strong> - Physical symptoms may need medical attention</li>
+                        <li><strong>Reduce workload</strong> - This is non-negotiable. Speak with your manager or HR</li>
+                        <li><strong>Build your support team</strong> - Don't go through this alone</li>
+                        <li><strong>Consider major changes</strong> - If your work environment is toxic, you may need to leave</li>
+                    </ul>
+                    <p style="margin-top: 16px; padding: 12px; background: rgba(239, 68, 68, 0.1); border-radius: 8px;">
+                        <strong>⚠️ Remember:</strong> If you're experiencing thoughts of self-harm, call 988 or text HOME to 741741 immediately.
+                    </p>
+                `;
+            }
+
+            resultDiv.innerHTML = `
+                <div class="result-box ${className}">
+                    <h3>${level} (${Math.round(percentage)}%)</h3>
+                    <p>${message}</p>
+                    ${recommendations}
+                </div>
+            `;
+        }
+
+        function expandStrategy(strategy) {
+            const details = {
+                rest: `
+                    <h3>🛌 Prioritize Rest &amp; Sleep</h3>
+                    <p><strong>Why it works:</strong> Sleep deprivation amplifies burnout symptoms. Quality sleep restores cognitive function, emotional regulation, and physical energy.</p>
+                    <h4>Action Steps:</h4>
+                    <ul>
+                        <li>Set a consistent bedtime and wake time (even weekends)</li>
+                        <li>Create a wind-down routine 1 hour before bed</li>
+                        <li>Keep bedroom cool (65-68°F), dark, and quiet</li>
+                        <li>Avoid screens 1 hour before sleep</li>
+                        <li>Limit caffeine after 2pm</li>
+                        <li>If you can't sleep, get up and do a calming activity</li>
+                    </ul>
+                    <p><strong>Research:</strong> Studies show that even one week of adequate sleep significantly reduces emotional exhaustion.</p>
+                `,
+                boundaries: `
+                    <h3>🚧 Set Clear Boundaries</h3>
+                    <p><strong>Why it works:</strong> Lack of boundaries is the #1 predictor of burnout. Boundaries protect your energy and prevent work from consuming your entire life.</p>
+                    <h4>Boundaries to Set:</h4>
+                    <ul>
+                        <li><strong>Time boundaries:</strong> "I work 9am-5pm. No emails after 6pm."</li>
+                        <li><strong>Communication boundaries:</strong> "I respond within 24 hours during work hours."</li>
+                        <li><strong>Task boundaries:</strong> "I can take on this project, but I'll need to deprioritize X."</li>
+                        <li><strong>Physical boundaries:</strong> Create a dedicated workspace, close the door when done</li>
+                        <li><strong>Mental boundaries:</strong> Give yourself permission to completely disconnect</li>
+                    </ul>
+                    <h4>How to Say No:</h4>
+                    <ul>
+                        <li>"I don't have the capacity for that right now."</li>
+                        <li>"I need to prioritize my current commitments first."</li>
+                        <li>"I can help with X, but not Y."</li>
+                        <li>"Let me check my schedule and get back to you."</li>
+                    </ul>
+                `,
+                support: `
+                    <h3>🤝 Build Social Support</h3>
+                    <p><strong>Why it works:</strong> Social support is the strongest protective factor against burnout. Connection reduces stress hormones and provides emotional resources.</p>
+                    <h4>Ways to Build Support:</h4>
+                    <ul>
+                        <li>Schedule regular check-ins with friends (even brief texts count)</li>
+                        <li>Join a support group (online or in-person) for people experiencing burnout</li>
+                        <li>Share your struggles with trusted colleagues</li>
+                        <li>Connect with a therapist or counselor</li>
+                        <li>Participate in community activities or clubs</li>
+                        <li>Reach out even when you don't feel like it (isolation worsens burnout)</li>
+                    </ul>
+                    <p><strong>Important:</strong> Quality matters more than quantity. One close friend is more protective than many acquaintances.</p>
+                `,
+                movement: `
+                    <h3>🏃 Physical Activity</h3>
+                    <p><strong>Why it works:</strong> Exercise reduces cortisol, increases endorphins, and provides a neurological "reset" that counters stress.</p>
+                    <h4>Start Small:</h4>
+                    <ul>
+                        <li><strong>Walking:</strong> 15-20 minutes daily, especially in nature</li>
+                        <li><strong>Stretching:</strong> 5 minutes every hour breaks the stress cycle</li>
+                        <li><strong>Yoga:</strong> Combines movement with mindfulness</li>
+                        <li><strong>Dancing:</strong> Fun and stress-relieving</li>
+                        <li><strong>Swimming:</strong> Low-impact, meditative</li>
+                    </ul>
+                    <p><strong>The Goal:</strong> Consistency over intensity. Even 10 minutes daily is effective. You don't need to train for a marathon.</p>
+                `,
+                mindfulness: `
+                    <h3>🧘 Mindfulness &amp; Meditation</h3>
+                    <p><strong>Why it works:</strong> Mindfulness reduces rumination, improves emotional regulation, and creates psychological distance from stressors.</p>
+                    <h4>Simple Practices:</h4>
+                    <ul>
+                        <li><strong>Box Breathing:</strong> Inhale 4 counts, hold 4, exhale 4, hold 4. Repeat 5 times.</li>
+                        <li><strong>Body Scan:</strong> Notice sensations from head to toe for 5-10 minutes</li>
+                        <li><strong>Mindful Walking:</strong> Focus on each step, the ground, your breath</li>
+                        <li><strong>3-Minute Breathing Space:</strong> Pause, notice thoughts/feelings, focus on breath</li>
+                        <li><strong>Apps to Try:</strong> Headspace, Calm, Insight Timer</li>
+                    </ul>
+                    <p><strong>Research:</strong> Just 8 weeks of mindfulness practice reduces emotional exhaustion by 30-40%.</p>
+                `,
+                therapy: `
+                    <h3>💬 Professional Support</h3>
+                    <p><strong>Why it works:</strong> Therapists provide evidence-based tools, objective perspective, and structured support for recovery.</p>
+                    <h4>Effective Therapies for Burnout:</h4>
+                    <ul>
+                        <li><strong>Cognitive Behavioral Therapy (CBT):</strong> Challenges negative thought patterns, builds coping skills</li>
+                        <li><strong>Acceptance and Commitment Therapy (ACT):</strong> Helps you clarify values and take aligned action</li>
+                        <li><strong>EMDR:</strong> Processes trauma if burnout has traumatic elements</li>
+                        <li><strong>Mindfulness-Based Stress Reduction (MBSR):</strong> 8-week structured program proven effective</li>
+                    </ul>
+                    <h4>Finding a Therapist:</h4>
+                    <ul>
+                        <li>Use the Resources tab for directories</li>
+                        <li>Check your insurance coverage</li>
+                        <li>Look for specialists in burnout, stress, or work-life issues</li>
+                        <li>Don't hesitate to try 2-3 therapists to find the right fit</li>
+                    </ul>
+                `,
+                values: `
+                    <h3>🎯 Reassess Values</h3>
+                    <p><strong>Why it works:</strong> Values misalignment is a core cause of burnout. When work conflicts with what matters most, exhaustion follows.</p>
+                    <h4>Values Clarification Exercise:</h4>
+                    <ul>
+                        <li>List 10 things that matter most to you (family, creativity, health, impact, etc.)</li>
+                        <li>Narrow to your top 5 core values</li>
+                        <li>Rate how aligned your current work is with each value (1-10)</li>
+                        <li>Identify the biggest mismatches</li>
+                        <li>Brainstorm small changes to increase alignment</li>
+                    </ul>
+                    <h4>Questions to Ask:</h4>
+                    <ul>
+                        <li>What gives my life meaning?</li>
+                        <li>What would I do if money weren't a concern?</li>
+                        <li>What do I want people to say about me at my retirement?</li>
+                        <li>Is my current path honoring my values?</li>
+                    </ul>
+                    <p><strong>Consider:</strong> Sometimes small role adjustments help. Sometimes a major career change is necessary.</p>
+                `,
+                digital: `
+                    <h3>📱 Digital Detox</h3>
+                    <p><strong>Why it works:</strong> Constant connectivity prevents mental recovery. Your brain needs true "offline" time to restore.</p>
+                    <h4>Practical Steps:</h4>
+                    <ul>
+                        <li><strong>Phone-free zones:</strong> Bedroom, dinner table, bathroom</li>
+                        <li><strong>App limits:</strong> Use screen time features to limit social media</li>
+                        <li><strong>Notification audit:</strong> Turn off all non-essential notifications</li>
+                        <li><strong>Email boundaries:</strong> Check only 2-3 times daily, never first thing in morning</li>
+                        <li><strong>Weekend detox:</strong> Full 24-48 hours offline monthly</li>
+                        <li><strong>Delete work apps:</strong> From personal phone or use separate work phone</li>
+                    </ul>
+                    <p><strong>Challenge:</strong> Try one full weekend with zero work email. Notice how you feel Monday morning.</p>
+                `,
+                nutrition: `
+                    <h3>🥗 Nourish Your Body</h3>
+                    <p><strong>Why it works:</strong> Nutrition directly impacts energy, mood, and stress resilience. Poor eating worsens burnout symptoms.</p>
+                    <h4>Anti-Burnout Eating:</h4>
+                    <ul>
+                        <li><strong>Regular meals:</strong> Don't skip breakfast or lunch</li>
+                        <li><strong>Protein &amp; complex carbs:</strong> Stabilize blood sugar and mood</li>
+                        <li><strong>Omega-3s:</strong> Fish, walnuts, flaxseed reduce inflammation</li>
+                        <li><strong>Hydration:</strong> Dehydration mimics stress symptoms</li>
+                        <li><strong>Limit caffeine:</strong> After 2pm to protect sleep</li>
+                        <li><strong>Reduce alcohol:</strong> Disrupts sleep and increases anxiety</li>
+                    </ul>
+                    <h4>Easy Wins:</h4>
+                    <ul>
+                        <li>Prep healthy snacks Sunday evening</li>
+                        <li>Keep water bottle visible at desk</li>
+                        <li>Set phone reminders for meals if you forget to eat</li>
+                    </ul>
+                `,
+                hobbies: `
+                    <h3>🎨 Engage in Hobbies</h3>
+                    <p><strong>Why it works:</strong> Hobbies provide psychological detachment from work, restore sense of competence, and offer pure enjoyment.</p>
+                    <h4>Finding Your Hobby:</h4>
+                    <ul>
+                        <li>What did you love as a child? Revisit it.</li>
+                        <li>Creative activities: art, music, writing, crafts</li>
+                        <li>Physical hobbies: hiking, gardening, sports</li>
+                        <li>Social hobbies: book clubs, board games, volunteering</li>
+                        <li>Learning hobbies: languages, instruments, cooking</li>
+                    </ul>
+                    <h4>Key Principle:</h4>
+                    <p>Your hobby should have ZERO productivity pressure. It's not about being good or achieving. It's about enjoyment and flow.</p>
+                    <p><strong>Schedule it:</strong> Block 2-4 hours weekly for hobby time. Treat it as non-negotiable.</p>
+                `,
+                vacation: `
+                    <h3>✈️ Take Real Time Off</h3>
+                    <p><strong>Why it works:</strong> Continuous work without breaks leads to chronic stress accumulation. Vacations provide essential recovery.</p>
+                    <h4>How to Take Effective Time Off:</h4>
+                    <ul>
+                        <li><strong>Minimum duration:</strong> At least 3-4 consecutive days for mental reset</li>
+                        <li><strong>Complete disconnection:</strong> Out-of-office on, no email checking</li>
+                        <li><strong>Delegate before leaving:</strong> Clear handoffs prevent guilt</li>
+                        <li><strong>Plan buffer day:</strong> Return to work on Tuesday, not Monday</li>
+                        <li><strong>Do nothing:</strong> Rest is valid. You don't need to travel or accomplish things.</li>
+                    </ul>
+                    <h4>Vacation Resistance:</h4>
+                    <p>If you feel like you "can't" take time off, that's a red flag that you desperately need to. The work will be there when you return.</p>
+                    <p><strong>Research:</strong> Vacation effects fade within 2-3 weeks, so regular breaks are essential.</p>
+                `,
+                micro: `
+                    <h3>⏸️ Micro-Breaks</h3>
+                    <p><strong>Why it works:</strong> Brief breaks prevent stress accumulation and maintain focus. They're more effective than powering through.</p>
+                    <h4>The Science:</h4>
+                    <p>Your brain can focus intensely for 50-90 minutes max. After that, performance drops. Strategic breaks restore attention.</p>
+                    <h4>Types of Micro-Breaks:</h4>
+                    <ul>
+                        <li><strong>Every 25-30 minutes:</strong> Look away from screen for 20 seconds</li>
+                        <li><strong>Every hour:</strong> Stand up, stretch, walk for 5 minutes</li>
+                        <li><strong>Mid-morning &amp; afternoon:</strong> 15-minute complete mental break</li>
+                        <li><strong>Lunch:</strong> 30-60 minutes away from desk (non-negotiable)</li>
+                    </ul>
+                    <h4>Break Activities:</h4>
+                    <ul>
+                        <li>Walk outside (even around the building)</li>
+                        <li>Stretch or do 5 jumping jacks</li>
+                        <li>Chat with a colleague about non-work topics</li>
+                        <li>Practice box breathing</li>
+                        <li>Make tea or coffee mindfully</li>
+                    </ul>
+                    <p><strong>Tip:</strong> Set phone alarms every hour as break reminders.</p>
+                `
+            };
+
+            document.getElementById('strategy-details').innerHTML = details[strategy] || '';
+            document.getElementById('strategy-details').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isActive = header.classList.contains('active');
+
+            document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('active'));
+            document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('active'));
+
+            if (!isActive) {
+                header.classList.add('active');
+                content.classList.add('active');
+            }
+        }
+
+        function logTracker(type) {
+            const input = document.getElementById(`${type}-input`);
+            const value = parseFloat(input.value);
+
+            if (!value || value <= 0) {
+                alert('Please enter a valid value');
+                return;
+            }
+
+            const today = new Date().toDateString();
+            
+            if (!trackerData[type]) trackerData[type] = [];
+            
+            const existingIndex = trackerData[type].findIndex(entry => entry.date === today);
+            if (existingIndex >= 0) {
+                trackerData[type][existingIndex].value = value;
+            } else {
+                trackerData[type].push({ date: today, value: value });
+            }
+
+            trackerData[type] = trackerData[type].slice(-7);
+
+            updateTrackerDisplay(type);
+            input.value = '';
+            
+            updateStreakDisplay();
+        }
+
+        function updateTrackerDisplay(type) {
+            const data = trackerData[type] || [];
+            if (data.length === 0) return;
+
+            const avg = data.reduce((sum, entry) => sum + entry.value, 0) / data.length;
+            const display = document.getElementById(`${type}-avg`);
+            
+            if (type === 'stress') {
+                display.textContent = avg.toFixed(1);
+            } else {
+                display.textContent = Math.round(avg);
+            }
+        }
+
+        function selectMood(emoji) {
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+
+            const today = new Date().toDateString();
+            trackerData.moods.push({ date: today, mood: emoji });
+            trackerData.moods = trackerData.moods.slice(-30);
+
+            const feedback = document.getElementById('mood-feedback');
+            const messages = {
+                '😊': 'That\'s wonderful! Keep nurturing what\'s working.',
+                '🙂': 'Good to hear! Remember to maintain your positive habits.',
+                '😐': 'Okay days happen. Be gentle with yourself.',
+                '😔': 'It\'s okay to not be okay. Consider reaching out to someone today.',
+                '😞': 'You\'re going through a tough time. Please prioritize self-care and consider professional support.'
+            };
+            
+            feedback.innerHTML = `<p style="color: var(--color-primary); font-weight: 500;">${messages[emoji]}</p>`;
+            
+            updateStreakDisplay();
+        }
+
+        function updateStreakDisplay() {
+            const uniqueDates = new Set();
+            
+            Object.keys(trackerData).forEach(key => {
+                if (Array.isArray(trackerData[key])) {
+                    trackerData[key].forEach(entry => {
+                        if (entry.date) uniqueDates.add(entry.date);
+                    });
+                }
+            });
+
+            document.getElementById('days-tracking').textContent = uniqueDates.size;
+
+            const dates = Array.from(uniqueDates).sort((a, b) => new Date(b) - new Date(a));
+            let streak = 0;
+            const today = new Date();
+            
+            for (let i = 0; i < dates.length; i++) {
+                const date = new Date(dates[i]);
+                const diffDays = Math.floor((today - date) / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === i) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            
+            document.getElementById('current-streak').textContent = streak;
+        }
+
+        document.querySelectorAll('.checklist input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const li = this.closest('li');
+                if (this.checked) {
+                    li.classList.add('completed');
+                } else {
+                    li.classList.remove('completed');
+                }
+                updatePlanProgress();
+            });
+        });
+
+        function updatePlanProgress() {
+            const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+            const checked = document.querySelectorAll('.checklist input[type="checkbox"]:checked');
+            
+            const total = checkboxes.length;
+            const completed = checked.length;
+            const percentage = (completed / total) * 100;
+            
+            document.getElementById('plan-progress').style.width = percentage + '%';
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('total-count').textContent = total;
+        }
+
+        updatePlanProgress();
+    </script>
+</body>
+</html>
+
